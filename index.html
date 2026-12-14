@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>樂齡健康小幫手 | 銀髮照護平台</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>樂齡健康小幫手</h1>
+            <p class="subtitle">專為銀髮族與家屬設計的日常健康照護工具</p>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <button class="nav-btn active" data-section="home">🏠 首頁</button>
+        <button class="nav-btn" data-section="meds">💊 用藥提醒</button>
+        <button class="nav-btn" data-section="contacts">📞 緊急聯絡</button>
+        <button class="nav-btn" data-section="checkin">✅ 每日打卡</button>
+        <button class="nav-btn" data-section="tips">💡 健康知識</button>
+        <button class="nav-btn" data-section="about">ℹ️ 關於</button>
+    </nav>
+
+    <main id="content">
+        <!-- Home -->
+        <section id="home" class="section active">
+            <div class="card welcome-card">
+                <h2>歡迎使用樂齡健康小幫手</h2>
+                <p>這是一個響應式網頁（RWD），專為銀髮產業設計，幫助長輩輕鬆管理日常健康。</p>
+                <div class="feature-grid">
+                    <div class="feature">💊 用藥提醒</div>
+                    <div class="feature">📞 緊急聯絡</div>
+                    <div class="feature">✅ 健康打卡</div>
+                    <div class="feature">💡 照護知識</div>
+                </div>
+                <p class="tip">所有資料儲存在您的裝置中，不會上傳到伺服器，保護隱私。</p>
+            </div>
+        </section>
+
+        <!-- Meds -->
+        <section id="meds" class="section">
+            <h2>💊 用藥提醒</h2>
+            <div class="card">
+                <form id="med-form">
+                    <div class="form-group">
+                        <label>藥品名稱</label>
+                        <input type="text" id="med-name" required placeholder="例如：血壓藥">
+                    </div>
+                    <div class="form-group">
+                        <label>劑量</label>
+                        <input type="text" id="med-dose" placeholder="例如：1顆">
+                    </div>
+                    <div class="form-group">
+                        <label>服用時間</label>
+                        <select id="med-time">
+                            <option value="早上">早上</option>
+                            <option value="中午">中午</option>
+                            <option value="晚上">晚上</option>
+                            <option value="睡前">睡前</option>
+                            <option value="其他">其他</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">新增藥品</button>
+                </form>
+            </div>
+            <div id="med-list" class="list-container"></div>
+        </section>
+
+        <!-- Contacts -->
+        <section id="contacts" class="section">
+            <h2>📞 緊急聯絡人</h2>
+            <div class="card">
+                <form id="contact-form">
+                    <div class="form-group">
+                        <label>姓名</label>
+                        <input type="text" id="contact-name" required placeholder="例如：兒子 小明">
+                    </div>
+                    <div class="form-group">
+                        <label>電話</label>
+                        <input type="tel" id="contact-phone" required placeholder="例如：0912-345-678">
+                    </div>
+                    <div class="form-group">
+                        <label>關係</label>
+                        <input type="text" id="contact-rel" placeholder="例如：兒子">
+                    </div>
+                    <button type="submit" class="btn-primary">新增聯絡人</button>
+                </form>
+            </div>
+            <div id="contact-list" class="list-container"></div>
+            <div class="card emergency-fixed">
+                <h3>緊急電話</h3>
+                <a href="tel:119" class="emergency-btn">🚑 119 救護</a>
+                <a href="tel:110" class="emergency-btn">🚓 110 報案</a>
+                <a href="tel:1966" class="emergency-btn">🏥 1966 長照專線</a>
+            </div>
+        </section>
+
+        <!-- Checkin -->
+        <section id="checkin" class="section">
+            <h2>✅ 每日健康打卡</h2>
+            <div class="card">
+                <form id="checkin-form">
+                    <div class="form-group">
+                        <label>今天心情如何？</label>
+                        <select id="mood">
+                            <option value="很好">😊 很好</option>
+                            <option value="普通">😐 普通</option>
+                            <option value="不太好">😟 不太好</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>今天喝了幾杯水？</label>
+                        <input type="number" id="water" min="0" max="20" value="6" placeholder="杯">
+                    </div>
+                    <div class="form-group">
+                        <label>有做運動嗎？</label>
+                        <select id="exercise">
+                            <option value="有">有（散步/伸展等）</option>
+                            <option value="沒有">沒有</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>備註（選填）</label>
+                        <textarea id="note" rows="3" placeholder="今天身體狀況或其他想記錄的..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">完成今日打卡</button>
+                </form>
+            </div>
+            <h3>最近打卡紀錄</h3>
+            <div id="checkin-list" class="list-container"></div>
+        </section>
+
+        <!-- Tips -->
+        <section id="tips" class="section">
+            <h2>💡 銀髮健康小知識</h2>
+            <div class="tips-grid">
+                <div class="card tip-card">
+                    <h3>🚶 規律運動</h3>
+                    <p>每天散步 30 分鐘，可促進血液循環、預防跌倒，並維持關節柔軟。建議在光線充足的地方進行。</p>
+                </div>
+                <div class="card tip-card">
+                    <h3>🥗 均衡飲食</h3>
+                    <p>多吃蔬菜、水果、全穀類，適量蛋白質。少鹽、少油、少糖。記得定時喝水，避免脫水。</p>
+                </div>
+                <div class="card tip-card">
+                    <h3>🏠 居家安全</h3>
+                    <p>保持地面乾燥、通道暢通，浴室裝扶手與防滑墊，夜間留小夜燈，可大幅降低跌倒風險。</p>
+                </div>
+                <div class="card tip-card">
+                    <h3>👨‍👩‍👧 社交互動</h3>
+                    <p>多與家人朋友聊天、參加社區活動，有助於心理健康，降低憂鬱與失智風險。</p>
+                </div>
+                <div class="card tip-card">
+                    <h3>🏥 定期健檢</h3>
+                    <p>每年至少一次健康檢查，監測血壓、血糖、視力與聽力。及早發現問題，及早治療。</p>
+                </div>
+                <div class="card tip-card">
+                    <h3>📞 長照資源</h3>
+                    <p>台灣長照 2.0 提供多項服務。需要協助可撥打 1966 長照服務專線，或向各地衛生局詢問。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section">
+            <div class="card">
+                <h2>關於本專案</h2>
+                <p>本專案為「APP行動應用程式設計」課程期末報告。</p>
+                <p>採用響應式網頁設計（RWD），可在手機、平板、電腦上正常使用。</p>
+                <p>主題與<strong>銀髮產業（長期照顧）</strong>相關，提供實用的日常照護工具。</p>
+                <p>技術：HTML5、CSS3、JavaScript（純前端，localStorage 資料儲存）</p>
+                <p>部署於 GitHub Pages，公開可訪問。</p>
+                <p class="small">資料僅儲存在使用者瀏覽器中，不會上傳任何伺服器，保障隱私安全。</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>樂齡健康小幫手 © 2026 | 馬偕學校財團法人馬偕醫護管理專科學校</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
